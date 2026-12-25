@@ -1,0 +1,26 @@
+# 构建输出目录
+build/
+out/
+cmake-build-*/
+
+# 编译产物
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+
+# IDE 与编辑器临时文件
+.vscode/
+.idea/
+*.uvguix.*
+*.uvoptx
+*.scvd
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+# 统一换行符为 LF，防止 Windows / Linux 跨平台协作产生无意义的 CRLF diff
+* text=auto eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+CMakeLists.txt text eol=lf
+.clang-format text eol=lf
