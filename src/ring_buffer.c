@@ -595,7 +595,7 @@ size_t rb_push_batch_overwrite(rb_t *rb, const void *elems, size_t count)
         return 0U;
     }
 
-    /* 全程单次临界区保护：杜绝原版多段加锁导致的数据撕裂与 tail 回退竞态 */
+    /* 全程单次临界区保护，确保读写索引推进与数据拷贝的原子性 */
     RB_LOCK(rb, key);
 
     const size_t cap       = rb->capacity;
@@ -1052,7 +1052,7 @@ size_t rb_get_used(const rb_t *rb)
     }
 
     RB_LOCK(rb, key);
-    /* 单次快照读取 head 与 tail，彻底消除双读导致的 TOCTOU 下溢漏洞 */
+    /* 单次快照读取 head 与 tail，保证差值计算的一致性 */
     const size_t cap  = rb->capacity;
     const size_t cap2 = rb->cap2;
     const size_t head = rb->head;

@@ -15,7 +15,7 @@
  *     * 支持按实例依赖注入锁钩子（rb_lock_ops_t），带 uintptr_t 状态键以支持嵌套安全，
  *       轻松适配裸机开关中断、FreeRTOS 临界区/互斥锁、RT-Thread、Zephyr、POSIX 等。
  * - 零拷贝线性块接口（rb_write_claim/commit、rb_read_claim/commit）：
- *   可直接对接 UART / USB / SPI / ADC 的 DMA 收发，消除中间暂存缓冲与额外拷贝。
+ *   可直接对接 UART / USB / SPI / ADC 的 DMA 收发，避免额外的数据拷贝。
  * - 原子整帧操作与协议解析助手：rb_push_exact / rb_pop_exact（全写或全不写，防止半帧撕裂）、
  *   rb_peek_at（任意偏移预览帧头）、rb_skip（零拷贝丢弃）。
  * - 高安全防线与可裁剪诊断：严格防 NULL / 乘法溢出 / 释放后误用，提供饱和溢出计数、
