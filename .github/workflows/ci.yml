@@ -37,7 +37,7 @@ jobs:
         run: |
           ${CC} -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror \
             -DRB_CFG_ENABLE_LOCK=0 -DRB_CFG_ENABLE_STATS=0 \
-            -IInc -c src/ring_buffer.c -o build/ring_buffer_min.o
+            -Iinc -c src/ring_buffer.c -o build/ring_buffer_min.o
 
   build-and-test-windows:
     name: Windows (MSVC /W4 /WX)

@@ -19,9 +19,9 @@
 
 ```text
 RingBuffer/
-├── Inc/
+├── inc/
 │   └── ring_buffer.h          # 公开 API 头文件（唯一需要 include 的文件）
-├── Src/
+├── src/
 │   └── ring_buffer.c          # 纯 C99 核心实现（零外部依赖）
 ├── tests/
 │   └── test_ring_buffer.c     # 独立 C99 单元测试套件
@@ -41,7 +41,7 @@ RingBuffer/
 
 ## 快速上手
 
-只需将 `Inc/ring_buffer.h` 与 `Src/ring_buffer.c` 这 **2 个文件**放入任意 C99/C11/C++ 工程即可直接使用。
+只需将 `inc/ring_buffer.h` 与 `src/ring_buffer.c` 这 **2 个文件**放入任意 C99/C11/C++ 工程即可直接使用。
 
 ### 1. 基础字节流（无锁 SPSC：中断生产 → 主循环消费）
 
