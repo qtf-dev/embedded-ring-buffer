@@ -8,12 +8,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 option(RB_BUILD_TESTS "Build ring_buffer unit tests" ON)
 
 add_library(ring_buffer STATIC
-    Src/ring_buffer.c
+    src/ring_buffer.c
 )
 
 target_include_directories(ring_buffer
     PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Inc>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
         $<INSTALL_INTERFACE:include>
 )
 
