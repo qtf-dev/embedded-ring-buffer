@@ -29,37 +29,8 @@
  */
 #if !defined(RB_BARRIER_ACQUIRE) || !defined(RB_BARRIER_RELEASE)
 
-    #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L) && \
-        !defined(__STDC_NO_ATOMICS__) && !defined(__CC_ARM)
-        /* 标准 C11 原子内存栅栏（排除不支持 stdatomic.h 的 Keil AC5） */
-        #include <stdatomic.h>
-        #ifndef RB_BARRIER_ACQUIRE
-            #define RB_BARRIER_ACQUIRE() atomic_thread_fence(memory_order_acquire)
-        #endif
-        #ifndef RB_BARRIER_RELEASE
-            #define RB_BARRIER_RELEASE() atomic_thread_fence(memory_order_release)
-        #endif
-
-    #elif defined(__GNUC__) || defined(__clang__)
-        /* GCC / Clang / Keil ARMClang (AC6) / RISC-V GCC */
-        #if defined(__ATOMIC_ACQUIRE) && defined(__ATOMIC_RELEASE)
-            #ifndef RB_BARRIER_ACQUIRE
-                #define RB_BARRIER_ACQUIRE() __atomic_thread_fence(__ATOMIC_ACQUIRE)
-            #endif
-            #ifndef RB_BARRIER_RELEASE
-                #define RB_BARRIER_RELEASE() __atomic_thread_fence(__ATOMIC_RELEASE)
-            #endif
-        #else
-            #ifndef RB_BARRIER_ACQUIRE
-                #define RB_BARRIER_ACQUIRE() __sync_synchronize()
-            #endif
-            #ifndef RB_BARRIER_RELEASE
-                #define RB_BARRIER_RELEASE() __sync_synchronize()
-            #endif
-        #endif
-
-    #elif defined(__CC_ARM)
-        /* Keil ARM Compiler 5 (ARMCC v5)：内置编译屏障 + 硬件数据内存屏障 DMB */
+    #if defined(__CC_ARM)
+        /* Keil ARM Compiler 5 (ARMCC v5)：需置于 __GNUC__ 之前，防止 --gnu 模式下误入 GCC 分支 */
         #if (defined(__TARGET_ARCH_ARM) && (__TARGET_ARCH_ARM >= 7)) || \
             (defined(__TARGET_ARCH_THUMB) && (__TARGET_ARCH_THUMB >= 3))
             #ifndef RB_BARRIER_ACQUIRE
@@ -143,6 +114,35 @@
             #endif
             #ifndef RB_BARRIER_RELEASE
                 #define RB_BARRIER_RELEASE() _ReadWriteBarrier()
+            #endif
+        #endif
+
+    #elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L) && \
+          !defined(__STDC_NO_ATOMICS__)
+        /* 标准 C11 原子内存栅栏 */
+        #include <stdatomic.h>
+        #ifndef RB_BARRIER_ACQUIRE
+            #define RB_BARRIER_ACQUIRE() atomic_thread_fence(memory_order_acquire)
+        #endif
+        #ifndef RB_BARRIER_RELEASE
+            #define RB_BARRIER_RELEASE() atomic_thread_fence(memory_order_release)
+        #endif
+
+    #elif defined(__GNUC__) || defined(__clang__)
+        /* GCC / Clang / Keil ARMClang (AC6) / RISC-V GCC */
+        #if defined(__ATOMIC_ACQUIRE) && defined(__ATOMIC_RELEASE)
+            #ifndef RB_BARRIER_ACQUIRE
+                #define RB_BARRIER_ACQUIRE() __atomic_thread_fence(__ATOMIC_ACQUIRE)
+            #endif
+            #ifndef RB_BARRIER_RELEASE
+                #define RB_BARRIER_RELEASE() __atomic_thread_fence(__ATOMIC_RELEASE)
+            #endif
+        #else
+            #ifndef RB_BARRIER_ACQUIRE
+                #define RB_BARRIER_ACQUIRE() __sync_synchronize()
+            #endif
+            #ifndef RB_BARRIER_RELEASE
+                #define RB_BARRIER_RELEASE() __sync_synchronize()
             #endif
         #endif
 
